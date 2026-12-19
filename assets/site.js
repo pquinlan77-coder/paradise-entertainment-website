@@ -27,7 +27,7 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', measurementId, { allow_google_signals: false, allow_ad_personalization_signals: false });
-    if (window.location.pathname.replace(/\\/+$/, '') === '/sitrep/atm') {
+    if (window.location.pathname.replace(/\/+$/, '') === '/sitrep/atm') {
       window.gtag('event', 'atm_landing_view', { campaign_name: 'ATM_Organic' });
     }
     const script = document.createElement('script');
