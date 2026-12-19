@@ -27,6 +27,9 @@
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', measurementId, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    if (window.location.pathname.replace(/\\/+$/, '') === '/sitrep/atm') {
+      window.gtag('event', 'atm_landing_view', { campaign_name: 'ATM_Organic' });
+    }
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
@@ -36,8 +39,11 @@
       if (!a) return;
       let u;
       try { u = new URL(a.href, window.location.href); } catch (_) { return; }
+      if (window.location.pathname.startsWith('/sitrep/atm') && (u.hostname === 'www.facebook.com' || u.hostname === 'facebook.com') && typeof window.gtag === 'function') {
+        window.gtag('event', 'atm_facebook_click', { campaign_name: 'ATM_Organic' });
+      }
       if (u.hostname === 'apps.apple.com' && typeof window.gtag === 'function') {
-        window.gtag('event', 'app_store_click', { link_url: u.origin + u.pathname, app_name: 'Migraine SITREP' });
+        window.gtag('event', 'app_store_click', { link_url: u.origin + u.pathname, app_name: 'Migraine SITREP', campaign_name: window.location.pathname.startsWith('/sitrep/atm') ? 'ATM_Organic' : 'website' });
       }
     });
   }
