@@ -91,8 +91,8 @@ async function appleReport(env,range){
     return {status:'needs_configuration',message:'App Store Connect API key and vendor number not configured.',appId:APP_ID};
   const now=Math.floor(Date.now()/1000);
   const token=await jwt({alg:'ES256',kid:env.APPLE_KEY_ID,typ:'JWT'}, {iss:env.APPLE_ISSUER_ID,iat:now,exp:now+600,aud:'appstoreconnect-v1'},env.APPLE_PRIVATE_KEY,'ES256');
-  // Apple daily reports generally lag. Dates newer than two days ago are not yet requested.
-  const latest=ISO(new Date(Date.now()-2*86400000));
+  // Apple daily reports generally lag. Today's report is not yet requested are not yet requested.
+  const latest=ISO(new Date(Date.now()-1*86400000));
   const through=range.end<latest?range.end:latest;
   if(range.start>through)return {status:'pending',message:'Apple daily sales reports are not yet available for this date range.',dates:{start:range.start,end:range.end},units:null,days:[]};
   const dates=[];
